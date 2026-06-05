@@ -65,4 +65,15 @@
         WHERE message_id = #{messageId}
     </delete>
 
+    <!-- 查询到期的待发送定时消息 -->
+    <select id="selectPendingMessagesToSend" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM hm_safety_message
+        WHERE status = 'pending'
+          AND is_scheduled = 1
+          AND scheduled_time &lt;= NOW()
+        ORDER BY scheduled_time ASC
+        LIMIT 100
+    </select>
+
 </mapper>

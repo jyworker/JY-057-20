@@ -38,4 +38,9 @@ public interface SafetyMessageMapper {
      * 删除消息（取消定时消息）
      */
     int deleteByMessageId(@Param("messageId") String messageId);
+
+    /**
+     * 查询到期的待发送定时消息
+     */
+    List<SafetyMessage> selectPendingMessagesToSend();
 }

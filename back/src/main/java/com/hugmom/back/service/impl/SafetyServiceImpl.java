@@ -71,8 +71,6 @@ public class SafetyServiceImpl implements SafetyService {
         
         safetyMessageMapper.insert(message);
         
-        // TODO: 如果是定时消息，需要放入定时任务队列
-        
         log.info("报平安消息{}成功: messageId={}, memberId={}", 
                  message.getIsScheduled() ? "定时发送" : "发送", message.getMessageId(), memberId);
         return message;

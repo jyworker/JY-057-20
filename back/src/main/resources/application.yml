@@ -69,3 +69,9 @@ hugmom:
   token:
     secret: hugmom-ai-for-good-2026-secure-key-32bytes
     expire-time: 604800000  # 7天
+  # 报平安消息配置
+  safety:
+    # 定时消息扫描间隔（毫秒），默认30秒
+    scan-interval: 30000
+    # 微信订阅消息模板ID
+    template-id:
